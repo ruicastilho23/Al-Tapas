@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://altapas.org/sitemap.xml
