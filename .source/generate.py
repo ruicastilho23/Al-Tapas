@@ -50,7 +50,12 @@ for pt in [False,True]:
   route=prefix+path;urls.append(host+route)
   rel='../'*route.count('/') or './'
   def link(i):return rel+prefix+paths[i]+'index.html'
-  def photo(name,alt=''):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{alt}">'
+  descriptions={
+   'board.jpg':t('Cheese, cured meats, figs and olives on a sharing board','Tábua de queijos e enchidos com figos e azeitonas'),
+   'anchovies.webp':t('Anchovy fillets with two slices of toast','Filetes de anchova com duas fatias de pão torrado'),
+   'sausage.webp':t('Cured pork sausage sliced on a wooden board','Chourição às rodelas numa tábua de madeira'),
+   'salmon.webp':t('Smoked salmon','Salmão fumado')}
+  def photo(name):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{descriptions[name]}">'
   title=[t('Al Tapas | Tapas & Wine Bar in Alfama, Lisbon','Al Tapas | Tapas e vinho em Alfama, Lisboa'),t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
   intro=[desc,t('Explore all 35 dishes, from Portuguese codfish cakes to grilled prawns. Prices include VAT.','Conheça os 35 pratos, dos pastelinhos de bacalhau às gambas grelhadas. Preços com IVA incluído.'),addr+', 1100-104 Lisboa. '+hours+'.',t('Opening hours, vegetarian choices, prices and table enquiries at Al Tapas.','Horários, opções vegetarianas, preços e reservas no Al Tapas.'),*[g[0] for g in guides],t('Read independent reviews and see diners’ photos of Al Tapas in Alfama.','Leia as opiniões e veja as fotografias de quem já visitou o Al Tapas em Alfama.')][n]
   data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/table.jpg','telephone':phone,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
@@ -72,7 +77,7 @@ for pt in [False,True]:
   if n==0:
    html+=f'''<section class="hero"><div class="copy"><div class="tag">{t('Lisbon, Portugal','Lisboa, Portugal')}</div><h1>{heading}</h1><p>{desc}</p><div class="links">{menu}{visit}</div></div>
   <div class="gallery"><img fetchpriority="high" src="{rel}assets/table.jpg" alt="{t('A table of prawns, olives and cured ham','Mesa com gambas, azeitonas e presunto')}">
-  {photo('board.jpg',t('Cheese and cured meats','Queijos e enchidos'))}{photo('salmon.webp',t('Smoked salmon','Salmão fumado'))}
+  {photo('board.jpg')}{photo('salmon.webp')}
   <div class="controls"><button aria-label="{t('Previous photo','Foto anterior')}">{ic(3)}</button><span aria-live="polite">01 / 03</span><button aria-label="{t('Next photo','Foto seguinte')}">{ic(3)}</button></div></div></section>{band}
   <section class="wrap" id="about"><div class="tag">Al Tapas</div><h2>{t('For the table','Para a mesa')}</h2><div class="cards">'''
    for i,g in enumerate(guides,4):html+=a(link(i),photo(g[3])+f'<h3>{labels[i]} {ic(3)}</h3><p>{g[0]}</p>')
@@ -89,7 +94,7 @@ for pt in [False,True]:
    elif n==3:html+=''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q,ans in faq)
    elif n==7:html+=f'<div class="links">{btn(trip,"Tripadvisor")}{btn(maps,"Google Maps","text")}</div>'
    else:
-    g=guides[n-4];html+=f'<div class="feature">{photo(g[3],labels[n])}<p>{g[1]}</p></div>'+listing(g[2])+menu
+    g=guides[n-4];html+=f'<div class="feature">{photo(g[3])}<p>{g[1]}</p></div>'+listing(g[2])+menu
    html+='</section>'+band
   html+=f'''</main><footer>{logo}<div>{nav}</div><div>{''.join(a(link(i),labels[i]) for i in [4,5,6])}</div><div>{a(social[0],"Instagram ↗")}{a(trip,"Tripadvisor ↗")}</div><small>© Al Tapas · {t('Images are illustrative and include AI-generated food photography.','Imagens ilustrativas, incluindo fotografias de comida geradas por IA.')}</small></footer></body></html>'''
   save(route+'index.html',html)
