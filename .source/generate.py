@@ -8,7 +8,7 @@ def save(f,s):
 host='https://altapas.org/'
 maps='https://www.google.com/maps/search/?api=1&amp;query=Al+Tapas+Rua+Cais+de+Santar%C3%A9m+26+Lisboa'
 trip='https://www.tripadvisor.pt/Restaurant_Review-g189158-d27648763-Reviews-Al_Tapas-Lisbon_Lisbon_District_Central_Portugal.html'
-social=['https://www.instagram.com/altapaslisboa/','https://www.tiktok.com/@altapaslisboa/']
+social=['https://www.instagram.com/altapaslisboa/']
 addr='Rua Cais de Santarém, 26'
 phone='+351 913 890 527'
 tel='tel:+351913890527'
@@ -91,7 +91,7 @@ for pt in [False,True]:
    else:
     g=guides[n-4];html+=f'<div class="feature">{photo(g[3],labels[n])}<p>{g[1]}</p></div>'+listing(g[2])+menu
    html+='</section>'+band
-  html+=f'''</main><footer>{logo}<div>{nav}</div><div>{''.join(a(link(i),labels[i]) for i in [4,5,6])}</div><div>{a(social[0],"Instagram ↗")}{a(social[1],"TikTok ↗")}{a(trip,"Tripadvisor ↗")}</div><small>© Al Tapas · {t('Images are illustrative and include AI-generated food photography.','Imagens ilustrativas, incluindo fotografias de comida geradas por IA.')}</small></footer></body></html>'''
+  html+=f'''</main><footer>{logo}<div>{nav}</div><div>{''.join(a(link(i),labels[i]) for i in [4,5,6])}</div><div>{a(social[0],"Instagram ↗")}{a(trip,"Tripadvisor ↗")}</div><small>© Al Tapas · {t('Images are illustrative and include AI-generated food photography.','Imagens ilustrativas, incluindo fotografias de comida geradas por IA.')}</small></footer></body></html>'''
   save(route+'index.html',html)
 save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'sitemap.xml\n')
