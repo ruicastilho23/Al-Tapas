@@ -35,7 +35,7 @@ for pt in [False,True]:
  guides=[
  (t('Start with two codfish cakes, then pass around a board of Portuguese cheeses or cured meats.','Comece com dois pastelinhos de bacalhau e partilhe uma tábua de queijos ou enchidos portugueses.'),t('For a light lunch, try the codfish cakes with bread and olives. To explore our cheeses, compare a slice of Azores cheese with the sheep’s milk cheese.','Para um almoço leve, acompanhe os pastelinhos com pão e azeitonas. Para conhecer os nossos queijos, compare o queijo da ilha com o de ovelha.'),[0,8,9,21,22],'presunto-salmon.webp'),
  (t('From Cantabrian anchovies to grilled prawns, try a few plates from the sea in Alfama.','Das anchovas do Cantábrico às gambas grelhadas, prove os sabores do mar em Alfama.'),t('Choose marinated white anchovies for a little acidity, or Cantabrian anchovies for a saltier bite. Follow with grilled prawns and a side of bread.','Escolha boquerones marinados para um toque de acidez ou anchovas do Cantábrico para um sabor mais salgado. A seguir, peça gambas grelhadas e pão.'),[10,11,13,14],'terrace-lunch-tulip.webp'),
- (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'cheese-wine-walnut-halves.webp')]
+ (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'cheese-wine-walnut-halves-v2.webp')]
  dishes=[]
  corrections={0:'Codfish cakes (2)',1:'Veal croquettes (2)',2:'Sheep’s milk cheese',4:'Azores cheese',5:'Iberian ham',9:'Portuguese cured meat board',10:'Marinated white anchovies',14:'Grilled prawns',16:'Prawns with mayonnaise',23:'House salad',25:'Azores cheese',31:'Chocolate fudge with ice cream'}
  for i,row in enumerate(items):
@@ -54,7 +54,7 @@ for pt in [False,True]:
    'sangria-boquerones.webp':t('White sangria, marinated anchovies on toast and bread on the Al Tapas terrace','Sangria branca, boquerones em tostas e pão na esplanada do Al Tapas'),
    'terrace-lunch-tulip.webp':t('Grilled prawns with lime, a sandwich and a glass of beer','Gambas grelhadas com lima, uma sandes e um copo de cerveja'),
    'presunto-salmon.webp':t('Iberian ham and smoked salmon with cherry tomatoes','Presunto ibérico e salmão fumado com tomate-cereja'),
-   'cheese-wine-walnut-halves.webp':t('Portuguese cheeses with jam, red wine, bread and a bowl of walnuts','Queijos portugueses com doce, vinho tinto, pão e uma taça de nozes')}
+   'cheese-wine-walnut-halves-v2.webp':t('Portuguese cheeses with jam, red wine, bread and a bowl of walnuts','Queijos portugueses com doce, vinho tinto, pão e uma taça de nozes')}
   def photo(name):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{descriptions[name]}">'
   title=[t('Al Tapas | Tapas & Wine Bar in Alfama, Lisbon','Al Tapas | Tapas e vinho em Alfama, Lisboa'),t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
   if n==6:title=t('Portuguese wine & tapas','Vinhos portugueses e petiscos')
