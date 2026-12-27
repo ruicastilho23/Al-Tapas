@@ -18,4 +18,4 @@ document.querySelectorAll('.controls button').forEach((button,i)=>{
     document.querySelector('.controls span').textContent='0'+(current+1)+' / 03'
   }
 })
-if(location.protocol!=='file:') document.querySelectorAll('a[href$="index.html"]').forEach(a=>a.href=a.href.replace(/index\.html$/,''))
+if(location.protocol!=='file:') document.querySelectorAll('a[href*="index.html"]').forEach(a=>a.href=a.href.replace(/index\.html(?=#|$)/,''))

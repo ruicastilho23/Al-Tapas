@@ -35,7 +35,7 @@ for pt in [False,True]:
  guides=[
  (t('Start with two codfish cakes, then pass around a board of Portuguese cheeses or cured meats.','Comece com dois pastelinhos de bacalhau e partilhe uma tábua de queijos ou enchidos portugueses.'),t('For a light lunch, try the codfish cakes with bread and olives. To explore our cheeses, compare a slice of Azores cheese with the sheep’s milk cheese.','Para um almoço leve, acompanhe os pastelinhos com pão e azeitonas. Para conhecer os nossos queijos, compare o queijo da ilha com o de ovelha.'),[0,8,9,21,22],'board.jpg'),
  (t('From Cantabrian anchovies to grilled prawns, try a few plates from the sea in Alfama.','Das anchovas do Cantábrico às gambas grelhadas, prove os sabores do mar em Alfama.'),t('Choose marinated white anchovies for a little acidity, or Cantabrian anchovies for a saltier bite. Follow with grilled prawns and a side of bread.','Escolha boquerones marinados para um toque de acidez ou anchovas do Cantábrico para um sabor mais salgado. A seguir, peça gambas grelhadas e pão.'),[10,11,13,14],'anchovies.webp'),
- (t('Choose a few small plates first. Ask us which wines are available to go with them today.','Escolha alguns petiscos e pergunte-nos que vinhos temos hoje para os acompanhar.'),t('Try a crisp white with grilled prawns or a lighter red with cured pork loin. For a cheese board, start with a mild cheese and save the strongest for last.','Experimente um branco fresco com gambas grelhadas ou um tinto leve com paio do lombo. Na tábua de queijos, comece pelo mais suave e deixe o mais intenso para o fim.'),[14,6,8,5],'sausage.webp')]
+ (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'sausage.webp')]
  dishes=[]
  corrections={0:'Codfish cakes (2)',1:'Veal croquettes (2)',2:'Sheep’s milk cheese',4:'Azores cheese',5:'Iberian ham',9:'Portuguese cured meat board',10:'Marinated white anchovies',14:'Grilled prawns',16:'Prawns with mayonnaise',23:'House salad',25:'Azores cheese',31:'Chocolate fudge with ice cream'}
  for i,row in enumerate(items):
@@ -57,7 +57,9 @@ for pt in [False,True]:
    'salmon.webp':t('Smoked salmon','Salmão fumado')}
   def photo(name):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{descriptions[name]}">'
   title=[t('Al Tapas | Tapas & Wine Bar in Alfama, Lisbon','Al Tapas | Tapas e vinho em Alfama, Lisboa'),t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
+  if n==6:title=t('Portuguese wine & tapas','Vinhos portugueses e petiscos')
   intro=[desc,t('Explore all 35 dishes, from Portuguese codfish cakes to grilled prawns. Prices include VAT.','Conheça os 35 pratos, dos pastelinhos de bacalhau às gambas grelhadas. Preços com IVA incluído.'),addr+', 1100-104 Lisboa. '+hours+'.',t('Opening hours, vegetarian choices, prices and table enquiries at Al Tapas.','Horários, opções vegetarianas, preços e reservas no Al Tapas.'),*[g[0] for g in guides],t('Read independent reviews and see diners’ photos of Al Tapas in Alfama.','Leia as opiniões e veja as fotografias de quem já visitou o Al Tapas em Alfama.')][n]
+  if n==2:intro+=' '+t('About six minutes on foot from Lisbon Cruise Port at Jardim do Tabaco.','A cerca de seis minutos a pé do Terminal de Cruzeiros de Lisboa no Jardim do Tabaco.')
   data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/table.jpg','telephone':phone,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
   nav=''.join(a(link(i),labels[i],"active" if n==i else "") for i in [0,1,2,7,3])
   logo=a(link(0),'Al Tapas<span>Tapas &amp; Wine Bar</span>','logo')
@@ -81,16 +83,49 @@ for pt in [False,True]:
   <div class="controls"><button aria-label="{t('Previous photo','Foto anterior')}">{ic(3)}</button><span aria-live="polite">01 / 03</span><button aria-label="{t('Next photo','Foto seguinte')}">{ic(3)}</button></div></div></section>{band}
   <section class="wrap" id="about"><div class="tag">Al Tapas</div><h2>{t('For the table','Para a mesa')}</h2><div class="cards">'''
    for i,g in enumerate(guides,4):html+=a(link(i),photo(g[3])+f'<h3>{labels[i]} {ic(3)}</h3><p>{g[0]}</p>')
-   html+=f'</div></section><section id="menu" class="wrap pick"><h2>{t("A taste of the menu","Sugestões da ementa")}</h2>{listing([0,8,12,14])}{menu}</section>'
+   html+=f'</div></section><section id="menu" class="wrap pick"><h2>{t("A taste of the menu","Sugestões da ementa")}</h2>{listing([0,8,12,14])}<div class="links">{menu}{btn(link(2)+"#cruise",t("Walk from Lisbon Cruise Port","A pé do Terminal de Cruzeiros"),"text")}</div></section>'
   else:
    html+=f'<section class="wrap inner"><div class="tag">Alfama · Lisboa</div><h1>{title}</h1><p>{intro}</p>'
    if n==1:
-    html+='<div class="jump">'+''.join(a(f'#cat{i}',x) for i,x in enumerate(cats))+'</div>'
+    html+='<div class="jump">'+''.join(a(f'#cat{i}',x) for i,x in enumerate(cats)) +a(link(6),t('Wine list','Carta de vinhos'))+'</div>'
     for i,(start,end) in enumerate([(0,15),(15,21),(21,25),(25,31),(31,35)]):html+=f'<h2 id="cat{i}">{cats[i]}</h2>'+listing(range(start,end))
     html+='<p>'+t('Ask about today’s specials and tell us about any allergies before ordering.','Pergunte pelos pratos do dia e informe-nos de eventuais alergias antes de pedir.')+'</p>'
    elif n==2:
     html+=f'''<div class="links">{btn(maps,go)}{a(tel,phone,"text")}</div><h2>{t('Finding us in Alfama','Chegar a Alfama')}</h2><p>{t('Look for number 26 on Rua Cais de Santarém, towards the river in Alfama. Visiting Lisbon Cathedral or Casa dos Bicos? Open a walking route from either landmark.','Procure o número 26 na Rua Cais de Santarém, na zona ribeirinha de Alfama. Se estiver na Sé ou na Casa dos Bicos, consulte o percurso a pé.')}</p>'''
     for origin in ['Sé de Lisboa','Casa dos Bicos']:html+=btn('https://www.google.com/maps/dir/?api=1&amp;origin='+origin.replace(' ','+')+'&amp;destination=Al+Tapas+Rua+Cais+de+Santarem+26+Lisboa&amp;travelmode=walking',origin,'text')+' '
+    walk='https://www.google.com/maps/dir/?api=1&amp;origin=Terminal+de+Cruzeiros+de+Lisboa+Doca+Jardim+do+Tabaco&amp;destination=Rua+Cais+de+Santar%C3%A9m+26+Lisboa&amp;travelmode=walking'
+    html+=f'''<h2 id="cruise">{t('Lunch near Lisbon Cruise Port','Almoçar perto do Terminal de Cruzeiros de Lisboa')}</h2>
+    <p>{t('From Jardim do Tabaco quay, walk west towards Casa dos Bicos along Rua do Cais de Santarém. Look for Al Tapas at number 26. The mostly flat walk through lower Alfama is about 400 metres, or six minutes, according to Google Maps.','A partir do cais do Jardim do Tabaco, siga pela Rua do Cais de Santarém em direção à Casa dos Bicos. Encontra o Al Tapas no número 26. Segundo o Google Maps, o percurso pela zona baixa de Alfama é quase plano e demora cerca de seis minutos a pé (400 metros).')}</p>
+    {btn(walk,t('Walk from Jardim do Tabaco','Percurso desde o Jardim do Tabaco'),'text')}
+    <p>{t('Docked at Santa Apolónia? That’s a different terminal. Open directions from your current location after leaving the port. Allow extra time to get back through security before your ship’s all-aboard time.','Desembarcou em Santa Apolónia? É outro terminal. Ao sair do porto, consulte o percurso a partir da sua localização. Reserve tempo para passar pelo controlo de segurança antes da hora limite de embarque.')}</p>
+    <p>{t('For a light lunch, try codfish cakes and a tomato and mozzarella salad. If you have a departure time, ask us about the wait before ordering.','Para um almoço leve, experimente os pastelinhos de bacalhau e a salada de tomate e mozzarella. Se tiver hora marcada para sair, pergunte pelo tempo de espera antes de pedir.')}</p>
+    <div class="links">{menu}{btn(link(6),t('Wine list','Carta de vinhos'),'text')}</div>'''
+   elif n==6:
+    house=t('Al Tapas house wine · Lisboa','Vinho da casa Al Tapas · Lisboa')
+    glass=t('Glass','Copo')
+    bottle=t('Bottle','Garrafa')
+    def money(v):
+     if v is None:return '—'
+     num=str(v) if isinstance(v,int) else f'{v:.2f}'
+     return t('€'+num,num.replace('.',',')+' €')
+    def wines(group,rows,last=bottle):
+     cols=[glass,last] if last else [t('Serving','Dose')]
+     head=''.join(f'<th scope="col">{v}</th>' for v in cols)
+     body=''
+     for name,*values in rows:
+      assert len(values)==len(cols)
+      body+=f'<tr><th scope="row">{name}</th>'+''.join(f'<td>{money(v)}</td>' for v in values)+'</tr>'
+     return f'<table class="wines"><caption>{group}</caption><thead><tr><th scope="col">{t("Selection","Seleção")}</th>{head}</tr></thead><tbody>{body}</tbody></table>'
+    html+='<p>'+t('Looking for wine under €10 a glass in Alfama? Our reds and whites range from €5 to €8 a glass. Prices include VAT.','Procura vinho a menos de 10 € por copo em Alfama? Os nossos tintos e brancos custam entre 5 € e 8 € por copo. IVA incluído.')+'</p>'
+    html+=wines(t('White wines','Brancos'),[(house,5,18),('Quinta da Lagoalva',6,23),('Planalto · Douro',6,23),('Borges Encruzado · Dão',8,29)])
+    html+=wines(t('Red wines','Tintos'),[(house,5,18),('Quinta da Lagoalva',6,23),('Quinta dos Carvalhais · Dão',7,25),('Duas Quintas · Douro',8,30)])
+    html+=wines(t('Vinho Verde & rosé','Verde e rosé'),[(t('Vinho Verde or rosé · ask about today’s labels','Verde ou rosé · consulte os rótulos disponíveis'),6,23)])
+    html+=wines(t('Sparkling wine','Espumantes'),[('Murganheira Reserva Bruto',None,33),(t('House demi-sec','Meio seco da casa'),8,28)])
+    html+=wines(t('Port & Moscatel','Porto e Moscatel'),[('Porto LBV',8, ),(t('Dry white Port','Porto Branco Seco'),6),('Porto Tawny',6),('Moscatel de Setúbal',6)],None)
+    html+=wines('Sangria',[(t('White or red','Branca ou tinta'),7.5,22),(t('Sparkling','Espumante'),8.5,26)],t('1 L jug','Jarro 1 L'))
+    html+=f'''<h2>{t('What to pair with your tapas','Sugestões para acompanhar os petiscos')}</h2>
+    <p>{t('Try Planalto with grilled prawns or Vinho Verde with codfish cakes. For cured pork loin, choose a red from Dão such as Quinta dos Carvalhais. Save a glass of Tawny Port for the Portuguese cheese board.','Experimente o Planalto com as gambas grelhadas ou um vinho verde com os pastelinhos de bacalhau. Para o paio do lombo, sugerimos um tinto do Dão como o Quinta dos Carvalhais. Reserve um Porto Tawny para a tábua de queijos portugueses.')}</p>
+    <p>{t('Order each dish and drink separately.','Cada prato e bebida é pedido à parte.')}</p>{listing([14,0,6,8])}{menu}'''
    elif n==3:html+=''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q,ans in faq)
    elif n==7:html+=f'<div class="links">{btn(trip,"Tripadvisor")}{btn(maps,"Google Maps","text")}</div>'
    else:

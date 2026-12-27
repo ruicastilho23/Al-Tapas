@@ -80,3 +80,10 @@ footer{grid-template-columns:1fr 1fr;gap:26px}
 }
 @media(max-width:370px){.actions{gap:7px}.call svg{display:none}.links{gap:12px}.btn,.text{font-size:13px}.logo{font-size:27px}.logo span{letter-spacing:1.3px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.wines{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wines caption{text-align:left;font:clamp(27px,4vw,36px) Play,serif;margin:36px 0 12px}
+.wines th,.wines td{padding:12px 0;border-bottom:1px solid var(--line);text-align:right}
+.wines th:first-child{text-align:left;font-weight:400;padding-right:8px}
+.wines td,.wines th:not(:first-child){width:19%;min-width:65px;white-space:nowrap;color:var(--red);font-weight:600}
+.wines thead th{font-size:14px;color:var(--red)}
