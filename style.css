@@ -47,7 +47,7 @@ aside a:hover{color:#f2ca8f}
 .wrap,footer{padding:6vw var(--pad);max-width:1780px;margin:auto}
 .cards,footer,.feature{display:grid;gap:3vw;grid-template-columns:repeat(3,1fr)}
 .cards{margin-top:42px}
-.cards img,.feature img{width:100%;object-fit:cover;aspect-ratio:1.16;border-radius:4px}
+.cards img,.feature img{width:100%;object-fit:cover;aspect-ratio:3/2;border-radius:4px}
 .cards a:hover img{filter:brightness(1.08)}
 h3{font-size:clamp(25px,2.1vw,38px);display:flex;align-items:center;justify-content:space-between}
 .cards p{font-size:17px}
@@ -87,3 +87,8 @@ footer{grid-template-columns:1fr 1fr;gap:26px}
 .wines th:first-child{text-align:left;font-weight:400;padding-right:8px}
 .wines td,.wines th:not(:first-child){width:19%;min-width:65px;white-space:nowrap;color:var(--red);font-weight:600}
 .wines thead th{font-size:14px;color:var(--red)}
+
+.gallery img:first-child{object-position:88% 81%}
+.gallery img:nth-child(2){object-position:60% 8%}
+.gallery .controls{left:5%;right:auto}
+.cards img[src$="terrace-lunch-tulip.webp"],.feature img[src$="terrace-lunch-tulip.webp"]{object-position:center 43%}

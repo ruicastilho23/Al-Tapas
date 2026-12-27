@@ -33,9 +33,9 @@ for pt in [False,True]:
  (t('Can I book a table?','Posso reservar mesa?'),t('Call us to check availability. ','Ligue-nos para consultar a disponibilidade. ')+a(tel,phone)),
  (t('Where is Al Tapas?','Onde fica o Al Tapas?'),a(maps,addr+', 1100-104 Lisboa ↗'))]
  guides=[
- (t('Start with two codfish cakes, then pass around a board of Portuguese cheeses or cured meats.','Comece com dois pastelinhos de bacalhau e partilhe uma tábua de queijos ou enchidos portugueses.'),t('For a light lunch, try the codfish cakes with bread and olives. To explore our cheeses, compare a slice of Azores cheese with the sheep’s milk cheese.','Para um almoço leve, acompanhe os pastelinhos com pão e azeitonas. Para conhecer os nossos queijos, compare o queijo da ilha com o de ovelha.'),[0,8,9,21,22],'board.jpg'),
- (t('From Cantabrian anchovies to grilled prawns, try a few plates from the sea in Alfama.','Das anchovas do Cantábrico às gambas grelhadas, prove os sabores do mar em Alfama.'),t('Choose marinated white anchovies for a little acidity, or Cantabrian anchovies for a saltier bite. Follow with grilled prawns and a side of bread.','Escolha boquerones marinados para um toque de acidez ou anchovas do Cantábrico para um sabor mais salgado. A seguir, peça gambas grelhadas e pão.'),[10,11,13,14],'anchovies.webp'),
- (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'sausage.webp')]
+ (t('Start with two codfish cakes, then pass around a board of Portuguese cheeses or cured meats.','Comece com dois pastelinhos de bacalhau e partilhe uma tábua de queijos ou enchidos portugueses.'),t('For a light lunch, try the codfish cakes with bread and olives. To explore our cheeses, compare a slice of Azores cheese with the sheep’s milk cheese.','Para um almoço leve, acompanhe os pastelinhos com pão e azeitonas. Para conhecer os nossos queijos, compare o queijo da ilha com o de ovelha.'),[0,8,9,21,22],'presunto-salmon.webp'),
+ (t('From Cantabrian anchovies to grilled prawns, try a few plates from the sea in Alfama.','Das anchovas do Cantábrico às gambas grelhadas, prove os sabores do mar em Alfama.'),t('Choose marinated white anchovies for a little acidity, or Cantabrian anchovies for a saltier bite. Follow with grilled prawns and a side of bread.','Escolha boquerones marinados para um toque de acidez ou anchovas do Cantábrico para um sabor mais salgado. A seguir, peça gambas grelhadas e pão.'),[10,11,13,14],'terrace-lunch-tulip.webp'),
+ (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'cheese-wine-walnut-halves.webp')]
  dishes=[]
  corrections={0:'Codfish cakes (2)',1:'Veal croquettes (2)',2:'Sheep’s milk cheese',4:'Azores cheese',5:'Iberian ham',9:'Portuguese cured meat board',10:'Marinated white anchovies',14:'Grilled prawns',16:'Prawns with mayonnaise',23:'House salad',25:'Azores cheese',31:'Chocolate fudge with ice cream'}
  for i,row in enumerate(items):
@@ -51,16 +51,16 @@ for pt in [False,True]:
   rel='../'*route.count('/') or './'
   def link(i):return rel+prefix+paths[i]+'index.html'
   descriptions={
-   'board.jpg':t('Cheese, cured meats, figs and olives on a sharing board','Tábua de queijos e enchidos com figos e azeitonas'),
-   'anchovies.webp':t('Anchovy fillets with two slices of toast','Filetes de anchova com duas fatias de pão torrado'),
-   'sausage.webp':t('Cured pork sausage sliced on a wooden board','Chourição às rodelas numa tábua de madeira'),
-   'salmon.webp':t('Smoked salmon','Salmão fumado')}
+   'sangria-boquerones.webp':t('White sangria, marinated anchovies on toast and bread on the Al Tapas terrace','Sangria branca, boquerones em tostas e pão na esplanada do Al Tapas'),
+   'terrace-lunch-tulip.webp':t('Grilled prawns with lime, a sandwich and a glass of beer','Gambas grelhadas com lima, uma sandes e um copo de cerveja'),
+   'presunto-salmon.webp':t('Iberian ham and smoked salmon with cherry tomatoes','Presunto ibérico e salmão fumado com tomate-cereja'),
+   'cheese-wine-walnut-halves.webp':t('Portuguese cheeses with jam, red wine, bread and a bowl of walnuts','Queijos portugueses com doce, vinho tinto, pão e uma taça de nozes')}
   def photo(name):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{descriptions[name]}">'
   title=[t('Al Tapas | Tapas & Wine Bar in Alfama, Lisbon','Al Tapas | Tapas e vinho em Alfama, Lisboa'),t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
   if n==6:title=t('Portuguese wine & tapas','Vinhos portugueses e petiscos')
   intro=[desc,t('Explore all 35 dishes, from Portuguese codfish cakes to grilled prawns. Prices include VAT.','Conheça os 35 pratos, dos pastelinhos de bacalhau às gambas grelhadas. Preços com IVA incluído.'),addr+', 1100-104 Lisboa. '+hours+'.',t('Opening hours, vegetarian choices, prices and table enquiries at Al Tapas.','Horários, opções vegetarianas, preços e reservas no Al Tapas.'),*[g[0] for g in guides],t('Read independent reviews and see diners’ photos of Al Tapas in Alfama.','Leia as opiniões e veja as fotografias de quem já visitou o Al Tapas em Alfama.')][n]
   if n==2:intro+=' '+t('About six minutes on foot from Lisbon Cruise Port at Jardim do Tabaco.','A cerca de seis minutos a pé do Terminal de Cruzeiros de Lisboa no Jardim do Tabaco.')
-  data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/table.jpg','telephone':phone,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
+  data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/sangria-boquerones.webp','telephone':phone,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
   nav=''.join(a(link(i),labels[i],"active" if n==i else "") for i in [0,1,2,7,3])
   logo=a(link(0),'Al Tapas<span>Tapas &amp; Wine Bar</span>','logo')
   switch=f'<a class="lang" aria-label="{t("Português","English")}" href="{rel}{t("pt/","")}{path}index.html">{t("PT","EN")}</a>'
@@ -68,7 +68,7 @@ for pt in [False,True]:
   html=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{full}</title><meta name="description" content="{intro}"><meta name="google-site-verification" content="d2CQPelj1Gsy1ip_5LHzSZwanrkH1OHQbqF58Kcbh1c">
   <link rel="canonical" href="{host+route}"><link rel="alternate" hreflang="en" href="{host+path}"><link rel="alternate" hreflang="pt" href="{host}pt/{path}">
-  <meta property="og:title" content="{full}"><meta property="og:description" content="{intro}"><meta property="og:url" content="{host+route}"><meta property="og:image" content="{host}assets/table.jpg">
+  <meta property="og:title" content="{full}"><meta property="og:description" content="{intro}"><meta property="og:url" content="{host+route}"><meta property="og:image" content="{host}assets/sangria-boquerones.webp">
   <link rel="icon" href="{rel}assets/icon.svg"><link rel="stylesheet" href="{rel}style.css"><script defer src="{rel}app.js"></script>
   <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
   <body id="home"><header>{logo}<nav id="nav">{nav}</nav><div class="actions">{switch}{a(tel,ic(0)+t("Call us","Ligar"),"call")}<button id="toggle" aria-label="{t('Navigation','Navegação')}" aria-expanded="false" aria-controls="nav">{ic(4)}</button></div></header><main>'''
@@ -78,8 +78,8 @@ for pt in [False,True]:
   band=f'<aside id="contact">{a(maps,ic(1)+addr+", Lisboa")}<span>{ic(2)}{hours}</span>{a(tel,ic(0)+phone)}</aside>'
   if n==0:
    html+=f'''<section class="hero"><div class="copy"><div class="tag">{t('Lisbon, Portugal','Lisboa, Portugal')}</div><h1>{heading}</h1><p>{desc}</p><div class="links">{menu}{visit}</div></div>
-  <div class="gallery"><img fetchpriority="high" src="{rel}assets/table.jpg" alt="{t('A table of prawns, olives and cured ham','Mesa com gambas, azeitonas e presunto')}">
-  {photo('board.jpg')}{photo('salmon.webp')}
+  <div class="gallery"><img fetchpriority="high" src="{rel}assets/sangria-boquerones.webp" alt="{descriptions['sangria-boquerones.webp']}">
+  {photo('terrace-lunch-tulip.webp')}{photo('presunto-salmon.webp')}
   <div class="controls"><button aria-label="{t('Previous photo','Foto anterior')}">{ic(3)}</button><span aria-live="polite">01 / 03</span><button aria-label="{t('Next photo','Foto seguinte')}">{ic(3)}</button></div></div></section>{band}
   <section class="wrap" id="about"><div class="tag">Al Tapas</div><h2>{t('For the table','Para a mesa')}</h2><div class="cards">'''
    for i,g in enumerate(guides,4):html+=a(link(i),photo(g[3])+f'<h3>{labels[i]} {ic(3)}</h3><p>{g[0]}</p>')
@@ -124,14 +124,14 @@ for pt in [False,True]:
     html+=wines(t('Port & Moscatel','Porto e Moscatel'),[('Porto LBV',8, ),(t('Dry white Port','Porto Branco Seco'),6),('Porto Tawny',6),('Moscatel de Setúbal',6)],None)
     html+=wines('Sangria',[(t('White or red','Branca ou tinta'),7.5,22),(t('Sparkling','Espumante'),8.5,26)],t('1 L jug','Jarro 1 L'))
     html+=f'''<h2>{t('What to pair with your tapas','Sugestões para acompanhar os petiscos')}</h2>
-    <p>{t('Try Planalto with grilled prawns or Vinho Verde with codfish cakes. For cured pork loin, choose a red from Dão such as Quinta dos Carvalhais. Save a glass of Tawny Port for the Portuguese cheese board.','Experimente o Planalto com as gambas grelhadas ou um vinho verde com os pastelinhos de bacalhau. Para o paio do lombo, sugerimos um tinto do Dão como o Quinta dos Carvalhais. Reserve um Porto Tawny para a tábua de queijos portugueses.')}</p>
+    <div class="feature">{photo(guides[2][3])}<p>{t('Try Planalto with grilled prawns or Vinho Verde with codfish cakes. For cured pork loin, choose a red from Dão such as Quinta dos Carvalhais. Save a glass of Tawny Port for the Portuguese cheese board.','Experimente o Planalto com as gambas grelhadas ou um vinho verde com os pastelinhos de bacalhau. Para o paio do lombo, sugerimos um tinto do Dão como o Quinta dos Carvalhais. Reserve um Porto Tawny para a tábua de queijos portugueses.')}</p></div>
     <p>{t('Order each dish and drink separately.','Cada prato e bebida é pedido à parte.')}</p>{listing([14,0,6,8])}{menu}'''
    elif n==3:html+=''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q,ans in faq)
    elif n==7:html+=f'<div class="links">{btn(trip,"Tripadvisor")}{btn(maps,"Google Maps","text")}</div>'
    else:
     g=guides[n-4];html+=f'<div class="feature">{photo(g[3])}<p>{g[1]}</p></div>'+listing(g[2])+menu
    html+='</section>'+band
-  html+=f'''</main><footer>{logo}<div>{nav}</div><div>{''.join(a(link(i),labels[i]) for i in [4,5,6])}</div><div>{a(social[0],"Instagram ↗")}{a(trip,"Tripadvisor ↗")}</div><small>© Al Tapas · {t('Images are illustrative and include AI-generated food photography.','Imagens ilustrativas, incluindo fotografias de comida geradas por IA.')}</small></footer></body></html>'''
+  html+=f'''</main><footer>{logo}<div>{nav}</div><div>{''.join(a(link(i),labels[i]) for i in [4,5,6])}</div><div>{a(social[0],"Instagram ↗")}{a(trip,"Tripadvisor ↗")}</div><small>© Al Tapas · {t('Photos edited with AI. Serving suggestions only.','Fotografias editadas com IA. Sugestões de apresentação.')}</small></footer></body></html>'''
   save(route+'index.html',html)
 save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'sitemap.xml\n')
