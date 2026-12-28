@@ -12,9 +12,12 @@ social=['https://www.instagram.com/altapaslisboa/']
 addr='Rua Cais de Santarém, 26'
 phone='+351 913 890 527'
 tel='tel:+351913890527'
+email='atlantikroot@gmail.com'
+mailto='mailto:'+email
 paths=['','menu/','location/','faq/','portuguese-petiscos/','seafood-tapas/','wine-and-tapas/','reviews/']
 urls=[]
 icons=['M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-4 2Q5 18 3 7q-1-4 2-4Z','M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2','M3 12h18m-7-7 7 7-7 7','M2 6h20M2 12h20M2 18h20']
+icons.append('M2 5h20v14H2z M2 5l10 8 10-8')
 def ic(k):return f'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="{icons[k]}"/></svg>'
 def a(url,label,cls=''):return f'<a class="{cls}" href="{url}">{label}</a>'
 def btn(url,label,cls='btn'):return a(url,label+ic(3),cls)
@@ -27,6 +30,7 @@ for pt in [False,True]:
  heading=t('Tapas & wine <em>in Alfama</em>','Tapas e vinho <em>em Alfama</em>')
  desc=t('Portuguese petiscos, Spanish tapas and wine to share in the heart of Lisbon’s oldest neighbourhood.','Petiscos portugueses, tapas espanholas e vinho para partilhar no coração de Alfama, em Lisboa.')
  faq=[
+ (t('What is the email address for Al Tapas?', 'Qual é o email do Al Tapas?'),t('For enquiries, email Al Tapas at ', 'Para informações, contacte o Al Tapas pelo email ')+a(mailto,email)+'.'),
  (t('When are you open?','Qual é o horário?'),hours+'.'),
  (t('What can two people share for under €30?','O que se pode partilhar por menos de 30 €?'),t('Two codfish cakes (€4.50), piquillo peppers (€6.50) and grilled prawns (€13.50) come to €24.50, before drinks.','Dois pastelinhos de bacalhau (4,50 €), pimentos de piquillo (6,50 €) e gambas grelhadas (13,50 €) ficam por 24,50 €, sem bebidas.')),
  (t('Do you have vegetarian options?','Há opções vegetarianas?'),t('We have a vegetarian salad (€8.90) and tomato and mozzarella salad (€8.50). Please check ingredients and allergens with the team before ordering.','Temos salada vegetariana (8,90 €) e salada de tomate e mozzarella (8,50 €). Confirme os ingredientes e alergénios com a equipa antes de pedir.')),
@@ -60,7 +64,7 @@ for pt in [False,True]:
   if n==6:title=t('Portuguese wine & tapas','Vinhos portugueses e petiscos')
   intro=[desc,t('Explore all 35 dishes, from Portuguese codfish cakes to grilled prawns. Prices include VAT.','Conheça os 35 pratos, dos pastelinhos de bacalhau às gambas grelhadas. Preços com IVA incluído.'),addr+', 1100-104 Lisboa. '+hours+'.',t('Opening hours, vegetarian choices, prices and table enquiries at Al Tapas.','Horários, opções vegetarianas, preços e reservas no Al Tapas.'),*[g[0] for g in guides],t('Read independent reviews and see diners’ photos of Al Tapas in Alfama.','Leia as opiniões e veja as fotografias de quem já visitou o Al Tapas em Alfama.')][n]
   if n==2:intro+=' '+t('About six minutes on foot from Lisbon Cruise Port at Jardim do Tabaco.','A cerca de seis minutos a pé do Terminal de Cruzeiros de Lisboa no Jardim do Tabaco.')
-  data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/sangria-boquerones.webp','telephone':phone,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
+  data={'@context':'https://schema.org','@type':'Restaurant','@id':host+'#restaurant','name':'Al Tapas','url':host,'image':host+'assets/sangria-boquerones.webp','telephone':phone,'email':email,'address':{'@type':'PostalAddress','streetAddress':addr,'addressLocality':'Lisboa','postalCode':'1100-104','addressCountry':'PT'},'openingHours':'Mo-Su 11:00-19:00','servesCuisine':['Portuguese','Spanish'],'priceRange':'€€','hasMenu':host+prefix+'menu/','sameAs':social+[trip]}
   nav=''.join(a(link(i),labels[i],"active" if n==i else "") for i in [0,1,2,7,3])
   logo=a(link(0),'Al Tapas<span>Tapas &amp; Wine Bar</span>','logo')
   switch=f'<a class="lang" aria-label="{t("Português","English")}" href="{rel}{t("pt/","")}{path}index.html">{t("PT","EN")}</a>'
@@ -75,7 +79,7 @@ for pt in [False,True]:
   menu=btn(link(1),t('View menu','Ver ementa'))
   go=t('Get directions','Como chegar')
   visit=btn(maps,go,'text')
-  band=f'<aside id="contact">{a(maps,ic(1)+addr+", Lisboa")}<span>{ic(2)}{hours}</span>{a(tel,ic(0)+phone)}</aside>'
+  band=f'<aside id="contact">{a(maps,ic(1)+addr+", Lisboa")}<span>{ic(2)}{hours}</span><div class="contact-links">{a(tel,ic(0)+phone)}{a(mailto,ic(5)+email)}</div></aside>'
   if n==0:
    html+=f'''<section class="hero"><div class="copy"><div class="tag">{t('Lisbon, Portugal','Lisboa, Portugal')}</div><h1>{heading}</h1><p>{desc}</p><div class="links">{menu}{visit}</div></div>
   <div class="gallery"><img fetchpriority="high" src="{rel}assets/sangria-boquerones.webp" alt="{descriptions['sangria-boquerones.webp']}">
@@ -91,7 +95,7 @@ for pt in [False,True]:
     for i,(start,end) in enumerate([(0,15),(15,21),(21,25),(25,31),(31,35)]):html+=f'<h2 id="cat{i}">{cats[i]}</h2>'+listing(range(start,end))
     html+='<p>'+t('Ask about today’s specials and tell us about any allergies before ordering.','Pergunte pelos pratos do dia e informe-nos de eventuais alergias antes de pedir.')+'</p>'
    elif n==2:
-    html+=f'''<div class="links">{btn(maps,go)}{a(tel,phone,"text")}</div><h2>{t('Finding us in Alfama','Chegar a Alfama')}</h2><p>{t('Look for number 26 on Rua Cais de Santarém, towards the river in Alfama. Visiting Lisbon Cathedral or Casa dos Bicos? Open a walking route from either landmark.','Procure o número 26 na Rua Cais de Santarém, na zona ribeirinha de Alfama. Se estiver na Sé ou na Casa dos Bicos, consulte o percurso a pé.')}</p>'''
+    html+=f'''<div class="links">{btn(maps,go)}{a(tel,phone,"text")}{a(mailto,email,"text")}</div><h2>{t('Finding us in Alfama','Chegar a Alfama')}</h2><p>{t('Look for number 26 on Rua Cais de Santarém, towards the river in Alfama. Visiting Lisbon Cathedral or Casa dos Bicos? Open a walking route from either landmark.','Procure o número 26 na Rua Cais de Santarém, na zona ribeirinha de Alfama. Se estiver na Sé ou na Casa dos Bicos, consulte o percurso a pé.')}</p>'''
     for origin in ['Sé de Lisboa','Casa dos Bicos']:html+=btn('https://www.google.com/maps/dir/?api=1&amp;origin='+origin.replace(' ','+')+'&amp;destination=Al+Tapas+Rua+Cais+de+Santarem+26+Lisboa&amp;travelmode=walking',origin,'text')+' '
     walk='https://www.google.com/maps/dir/?api=1&amp;origin=Terminal+de+Cruzeiros+de+Lisboa+Doca+Jardim+do+Tabaco&amp;destination=Rua+Cais+de+Santar%C3%A9m+26+Lisboa&amp;travelmode=walking'
     html+=f'''<h2 id="cruise">{t('Lunch near Lisbon Cruise Port','Almoçar perto do Terminal de Cruzeiros de Lisboa')}</h2>

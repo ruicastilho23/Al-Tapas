@@ -92,3 +92,8 @@ footer{grid-template-columns:1fr 1fr;gap:26px}
 .gallery img:nth-child(2){object-position:60% 8%}
 .gallery .controls{left:5%;right:auto}
 .cards img[src$="terrace-lunch-tulip.webp"],.feature img[src$="terrace-lunch-tulip.webp"]{object-position:center 43%}
+
+aside .contact-links{display:grid;gap:10px;min-width:0}
+.contact-links a{display:flex;align-items:center;gap:14px}
+.contact-links svg{flex:none}
+a[href^="mailto:"]{overflow-wrap:anywhere}
