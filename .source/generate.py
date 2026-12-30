@@ -39,7 +39,7 @@ for pt in [False,True]:
  guides=[
  (t('Start with two codfish cakes, then pass around a board of Portuguese cheeses or cured meats.','Comece com dois pastelinhos de bacalhau e partilhe uma tábua de queijos ou enchidos portugueses.'),t('For a light lunch, try the codfish cakes with bread and olives. To explore our cheeses, compare a slice of Azores cheese with the sheep’s milk cheese.','Para um almoço leve, acompanhe os pastelinhos com pão e azeitonas. Para conhecer os nossos queijos, compare o queijo da ilha com o de ovelha.'),[0,8,9,21,22],'presunto-salmon.webp'),
  (t('From Cantabrian anchovies to grilled prawns, try a few plates from the sea in Alfama.','Das anchovas do Cantábrico às gambas grelhadas, prove os sabores do mar em Alfama.'),t('Choose marinated white anchovies for a little acidity, or Cantabrian anchovies for a saltier bite. Follow with grilled prawns and a side of bread.','Escolha boquerones marinados para um toque de acidez ou anchovas do Cantábrico para um sabor mais salgado. A seguir, peça gambas grelhadas e pão.'),[10,11,13,14],'terrace-lunch-tulip.webp'),
- (t('Portuguese wine by the glass from €5 and bottles from €18. See the wine list and our favourite tapas pairings.','Vinhos portugueses a copo desde 5 € e garrafas desde 18 €. Consulte a carta de vinhos e as nossas sugestões de petiscos.'),'',[],'cheese-wine-walnut-halves-v2.webp')]
+ (t('Find a Portuguese wine to enjoy with our cheeses, Iberian ham and seafood in Alfama.','Escolha um vinho português para acompanhar os nossos queijos, presunto ibérico e marisco em Alfama.'),'',[],'cheese-wine-walnut-halves-v2.webp')]
  dishes=[]
  corrections={0:'Codfish cakes (2)',1:'Veal croquettes (2)',2:'Sheep’s milk cheese',4:'Azores cheese',5:'Iberian ham',9:'Portuguese cured meat board',10:'Marinated white anchovies',14:'Grilled prawns',16:'Prawns with mayonnaise',23:'House salad',25:'Azores cheese',31:'Chocolate fudge with ice cream'}
  for i,row in enumerate(items):
@@ -127,9 +127,19 @@ for pt in [False,True]:
     html+=wines(t('Sparkling wine','Espumantes'),[('Murganheira Reserva Bruto',None,33),(t('House demi-sec','Meio seco da casa'),8,28)])
     html+=wines(t('Port & Moscatel','Porto e Moscatel'),[('Porto LBV',8, ),(t('Dry white Port','Porto Branco Seco'),6),('Porto Tawny',6),('Moscatel de Setúbal',6)],None)
     html+=wines('Sangria',[(t('White or red','Branca ou tinta'),7.5,22),(t('Sparkling','Espumante'),8.5,26)],t('1 L jug','Jarro 1 L'))
-    html+=f'''<h2>{t('What to pair with your tapas','Sugestões para acompanhar os petiscos')}</h2>
-    <div class="feature">{photo(guides[2][3])}<p>{t('Try Planalto with grilled prawns or Vinho Verde with codfish cakes. For cured pork loin, choose a red from Dão such as Quinta dos Carvalhais. Save a glass of Tawny Port for the Portuguese cheese board.','Experimente o Planalto com as gambas grelhadas ou um vinho verde com os pastelinhos de bacalhau. Para o paio do lombo, sugerimos um tinto do Dão como o Quinta dos Carvalhais. Reserve um Porto Tawny para a tábua de queijos portugueses.')}</p></div>
-    <p>{t('Order each dish and drink separately.','Cada prato e bebida é pedido à parte.')}</p>{listing([14,0,6,8])}{menu}'''
+    pairings=[
+     (t('Portuguese cheese board','Tábua de queijos portugueses'),'Quinta dos Carvalhais · Dão'),
+     (t('Azorean cheese','Queijo da Ilha'),'Duas Quintas · Douro'),
+     (t('Iberian ham','Presunto ibérico'),'Borges Encruzado · Dão'),
+     (t('Grilled prawns','Gambas grelhadas'),'Planalto · Douro'),
+     (t('Codfish cakes','Pastelinhos de bacalhau'),'Vinho Verde'),
+     (t('Portuguese cured meat board','Tábua de enchidos portugueses'),t('Quinta da Lagoalva · Red','Quinta da Lagoalva · Tinto'))]
+    rows=''.join(f'<tr><th scope="row">{dish}</th><td>{wine}</td></tr>' for dish,wine in pairings)
+    html+=f'''<h2 id="pairings">{t('Our Favourite Pairings','As nossas combinações favoritas')}</h2>
+    <p>{t('Here are six Portuguese wines we like to serve with our tapas.','Sugerimos seis vinhos portugueses para acompanhar os nossos petiscos.')}</p>
+    <div class="feature pairings"><figure>{photo(guides[2][3])}<figcaption>{t('For something particularly Portuguese, try our cheese board with a glass of Tawny Port.','Para uma combinação bem portuguesa, experimente a nossa tábua de queijos com um cálice de Porto Tawny.')}</figcaption></figure>
+    <table aria-labelledby="pairings"><thead><tr><th scope="col">{t('From our menu','Da nossa ementa')}</th><th scope="col">{t('Our wine recommendation','O vinho que sugerimos')}</th></tr></thead><tbody>{rows}</tbody></table></div>
+    {menu}'''
    elif n==3:html+=''.join(f'<details><summary>{q}</summary><p>{ans}</p></details>' for q,ans in faq)
    elif n==7:html+=f'<div class="links">{btn(trip,"Tripadvisor")}{btn(maps,"Google Maps","text")}</div>'
    else:

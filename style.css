@@ -65,6 +65,14 @@ li small{display:block;color:#706555;margin-top:4px}
 strong{white-space:nowrap;color:var(--red)}
 summary{cursor:pointer}
 .feature{grid-template-columns:1fr 1.4fr;align-items:center;margin:36px 0}
+.pairings figure{margin:0}
+.pairings figcaption{margin-top:12px;font:italic 19px/1.45 Play,Georgia,serif;color:var(--red)}
+.pairings table{width:100%;border-collapse:collapse;text-align:left;line-height:1.4}
+.pairings th,.pairings td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
+.pairings th:first-child{width:46%;padding-right:14px}
+.pairings thead{color:var(--red);font-size:14px}
+.pairings tbody th{font-weight:400}
+@media(max-width:900px){.feature.pairings{grid-template-columns:1fr;gap:24px}.pairings figure{max-width:540px;margin:auto}}
 .inner>.text{margin:0 20px 16px 0}
 @media(max-width:1000px){
 :root{--pad:4vw}nav,.actions,.links{gap:18px}aside{gap:2vw;padding:28px 2vw}aside span{padding:0 2vw}.hero{min-height:480px}.btn,.text{font-size:15px}.btn{padding:15px 16px}
