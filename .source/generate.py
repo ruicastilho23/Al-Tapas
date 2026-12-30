@@ -120,7 +120,7 @@ for pt in [False,True]:
       assert len(values)==len(cols)
       body+=f'<tr><th scope="row">{name}</th>'+''.join(f'<td>{money(v)}</td>' for v in values)+'</tr>'
      return f'<table class="wines"><caption>{group}</caption><thead><tr><th scope="col">{t("Selection","Seleção")}</th>{head}</tr></thead><tbody>{body}</tbody></table>'
-    html+='<p>'+t('Looking for wine under €10 a glass in Alfama? Our reds and whites range from €5 to €8 a glass. Prices include VAT.','Procura vinho a menos de 10 € por copo em Alfama? Os nossos tintos e brancos custam entre 5 € e 8 € por copo. IVA incluído.')+'</p>'
+    html+='<p>'+t('Explore our selection of Portuguese wines by the glass and bottle, from the freshness of Vinho Verde to the elegant wines of Dão and the richness of the Douro. Prices include VAT.','Descubra a nossa seleção de vinhos portugueses a copo e à garrafa, da frescura do Vinho Verde à elegância dos vinhos do Dão e à riqueza dos vinhos do Douro. IVA incluído.')+'</p>'
     html+=wines(t('White wines','Brancos'),[(house,5,18),('Quinta da Lagoalva',6,23),('Planalto · Douro',6,23),('Borges Encruzado · Dão',8,29)])
     html+=wines(t('Red wines','Tintos'),[(house,5,18),('Quinta da Lagoalva',6,23),('Quinta dos Carvalhais · Dão',7,25),('Duas Quintas · Douro',8,30)])
     html+=wines(t('Vinho Verde & rosé','Verde e rosé'),[(t('Vinho Verde or rosé · ask about today’s labels','Verde ou rosé · consulte os rótulos disponíveis'),6,23)])
