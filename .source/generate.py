@@ -28,7 +28,20 @@ for pt in [False,True]:
  labels=t(['Home','Menu','Visit us','FAQs','Portuguese petiscos','Seafood tapas','Wine & tapas','Guest reviews'],['Início','Ementa','Visite-nos','Perguntas','Petiscos portugueses','Tapas do mar','Vinho e tapas','Opiniões'])
  hours=t('Daily, 11 am – 7 pm','Todos os dias, 11h – 19h')
  heading=t('Tapas & wine <em>in Alfama</em>','Tapas e vinho <em>em Alfama</em>')
- desc=t('Portuguese petiscos, Spanish tapas and wine to share in the heart of Lisbon’s oldest neighbourhood.','Petiscos portugueses, tapas espanholas e vinho para partilhar no coração de Alfama, em Lisboa.')
+ desc=t('Discover Portuguese petiscos, Iberian ham, regional cheeses and grilled prawns, paired with carefully selected Portuguese wines in the heart of Alfama.','No coração de Alfama, prove petiscos portugueses, presunto ibérico, queijos regionais e gambas grelhadas com vinhos portugueses escolhidos a rigor.')
+ search_titles={
+  '':t('Al Tapas | Authentic Tapas & Wine in Alfama, Lisbon','Al Tapas | Tapas autênticas e vinho em Alfama, Lisboa'),
+  'menu/':t('Portuguese & Iberian Tapas Menu | Al Tapas Lisbon','Ementa de tapas portuguesas e ibéricas | Al Tapas Lisboa'),
+  'location/':t('Tapas Near Lisbon Cruise Terminal | Al Tapas Alfama','Tapas perto do Terminal de Cruzeiros de Lisboa | Al Tapas Alfama'),
+  'portuguese-petiscos/':t('Traditional Portuguese Petiscos in Alfama | Al Tapas','Petiscos tradicionais portugueses em Alfama | Al Tapas'),
+  'seafood-tapas/':t('Seafood Tapas in Alfama, Lisbon | Al Tapas','Tapas do mar em Alfama, Lisboa | Al Tapas'),
+  'wine-and-tapas/':t('Portuguese Wine & Cheese in Alfama | Al Tapas Lisbon','Vinhos e queijos portugueses em Alfama | Al Tapas Lisboa')}
+ search_descriptions={
+  'menu/':t('Explore our menu of grilled prawns, traditional codfish cakes, Iberian ham, Portuguese cheeses and more. Discover our dishes, wines and prices.','Da tábua de queijos portugueses às gambas grelhadas, passando pelos pastelinhos de bacalhau e pelo presunto ibérico, consulte a ementa, os vinhos e os preços.'),
+  'location/':t('Enjoy Portuguese tapas and wine around six minutes’ walk from Lisbon Cruise Terminal. Find our restaurant, opening hours and directions in Alfama.','A cerca de seis minutos a pé do Terminal de Cruzeiros de Lisboa, descubra as nossas tapas e vinhos portugueses. Veja o horário e como chegar a Alfama.'),
+  'portuguese-petiscos/':t('Discover authentic Portuguese flavours, from codfish cakes and veal croquettes to regional cheeses and traditional cured meats in Lisbon’s Alfama.','Em Alfama, prove petiscos tradicionais portugueses, dos pastelinhos de bacalhau e croquetes de vitela aos queijos regionais e enchidos.'),
+  'seafood-tapas/':t('Enjoy grilled prawns, Cantabrian anchovies, marinated boquerones and traditional Portuguese codfish cakes with a glass of Portuguese wine.','Acompanhe as gambas grelhadas, as anchovas do Cantábrico, os boquerones marinados e os pastelinhos de bacalhau com um copo de vinho português.'),
+  'wine-and-tapas/':t('Discover Portuguese wines by the glass, regional cheeses and Iberian ham. Explore our favourite wine and tapas pairings in Alfama, Lisbon.','Descubra vinhos portugueses a copo, queijos regionais e presunto ibérico. Conheça as nossas sugestões de vinhos para acompanhar as tapas em Alfama, Lisboa.')}
  faq=[
  (t('What is the email address for Al Tapas?', 'Qual é o email do Al Tapas?'),t('For enquiries, email Al Tapas at ', 'Para informações, contacte o Al Tapas pelo email ')+a(mailto,email)+'.'),
  (t('When are you open?','Qual é o horário?'),hours+'.'),
@@ -60,7 +73,7 @@ for pt in [False,True]:
    'presunto-salmon.webp':t('Iberian ham and smoked salmon with cherry tomatoes','Presunto ibérico e salmão fumado com tomate-cereja'),
    'cheese-wine-walnut-halves-v2.webp':t('Portuguese cheeses with jam, red wine, bread and a bowl of walnuts','Queijos portugueses com doce, vinho tinto, pão e uma taça de nozes')}
   def photo(name):return f'<img loading="lazy" src="{rel}assets/{name}" alt="{descriptions[name]}">'
-  title=[t('Al Tapas | Tapas & Wine Bar in Alfama, Lisbon','Al Tapas | Tapas e vinho em Alfama, Lisboa'),t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
+  title=[search_titles[''],t('Menu & prices','Ementa e preços'),t('Hours & directions','Horário e localização'),t('Frequently asked questions','Perguntas frequentes'),*labels[4:]][n]
   if n==6:title=t('Portuguese wine & tapas','Vinhos portugueses e petiscos')
   intro=[desc,t('Explore all 35 dishes, from Portuguese codfish cakes to grilled prawns. Prices include VAT.','Conheça os 35 pratos, dos pastelinhos de bacalhau às gambas grelhadas. Preços com IVA incluído.'),addr+', 1100-104 Lisboa. '+hours+'.',t('Opening hours, vegetarian choices, prices and table enquiries at Al Tapas.','Horários, opções vegetarianas, preços e reservas no Al Tapas.'),*[g[0] for g in guides],t('Read independent reviews and see diners’ photos of Al Tapas in Alfama.','Leia as opiniões e veja as fotografias de quem já visitou o Al Tapas em Alfama.')][n]
   if n==2:intro+=' '+t('About six minutes on foot from Lisbon Cruise Port at Jardim do Tabaco.','A cerca de seis minutos a pé do Terminal de Cruzeiros de Lisboa no Jardim do Tabaco.')
@@ -68,11 +81,13 @@ for pt in [False,True]:
   nav=''.join(a(link(i),labels[i],"active" if n==i else "") for i in [0,1,2,7,3])
   logo=a(link(0),'Al Tapas<span>Tapas &amp; Wine Bar</span>','logo')
   switch=f'<a class="lang" aria-label="{t("Português","English")}" href="{rel}{t("pt/","")}{path}index.html">{t("PT","EN")}</a>'
-  full=title if not n else title+' | Al Tapas · Alfama, '+t('Lisbon','Lisboa')
+  full=search_titles.get(path,title+' | Al Tapas · Alfama, '+t('Lisbon','Lisboa'))
+  summary=search_descriptions.get(path,intro)
+  if n in (4,5):intro=summary
   html=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{full}</title><meta name="description" content="{intro}"><meta name="google-site-verification" content="d2CQPelj1Gsy1ip_5LHzSZwanrkH1OHQbqF58Kcbh1c">
+  <title>{full}</title><meta name="description" content="{summary}"><meta name="google-site-verification" content="d2CQPelj1Gsy1ip_5LHzSZwanrkH1OHQbqF58Kcbh1c">
   <link rel="canonical" href="{host+route}"><link rel="alternate" hreflang="en" href="{host+path}"><link rel="alternate" hreflang="pt" href="{host}pt/{path}">
-  <meta property="og:title" content="{full}"><meta property="og:description" content="{intro}"><meta property="og:url" content="{host+route}"><meta property="og:image" content="{host}assets/sangria-boquerones.webp">
+  <meta property="og:title" content="{full}"><meta property="og:description" content="{summary}"><meta property="og:url" content="{host+route}"><meta property="og:image" content="{host}assets/sangria-boquerones.webp">
   <link rel="icon" href="{rel}assets/icon.svg"><link rel="stylesheet" href="{rel}style.css"><script defer src="{rel}app.js"></script>
   <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
   <body id="home"><header>{logo}<nav id="nav">{nav}</nav><div class="actions">{switch}{a(tel,ic(0)+t("Call us","Ligar"),"call")}<button id="toggle" aria-label="{t('Navigation','Navegação')}" aria-expanded="false" aria-controls="nav">{ic(4)}</button></div></header><main>'''
